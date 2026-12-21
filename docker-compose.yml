@@ -25,9 +25,15 @@ services:
       - webgis-network
 
   osrm:
-    image: osrm/osrm-backend:latest
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
     container_name: webgis-osrm
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- 'http://127.0.0.1:5000/nearest/v1/driving/106.8272,-6.1754' | grep -q '\"code\":\"Ok\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 120s
 
     ports:
       - "5000:5000"
@@ -39,7 +45,7 @@ services:
       - osrm-routed
       - --algorithm
       - mld
-      - /data/indonesia.osrm
+      - /data/sumatra-261219.osrm
 
     networks:
       - webgis-network

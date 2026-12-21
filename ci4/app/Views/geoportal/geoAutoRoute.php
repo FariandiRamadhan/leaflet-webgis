@@ -56,7 +56,8 @@
     <script type="module">
         import {LeafletMap, TileLayer, Marker, Polyline, FeatureGroup, Popup, Icon} from 'leaflet';
 
-        const OSRM_URL = 'https://router.project-osrm.org/route/v1/driving';
+        // const OSRM_URL = 'https://router.project-osrm.org/route/v1/driving';
+        const OSRM_URL = 'http://localhost:5000/route/v1/driving';
 
         const basemaps = {
             openstreet: {
