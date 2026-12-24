@@ -16,4 +16,7 @@ $routes->group('geo', static function ($routes) {
     $routes->get('auto-route', 'GeoController::auto_route');
     $routes->get('layers', 'GeoController::layers');
     $routes->get('maps', 'GeoController::maps');
+
 });
+$routes->get('gdal/info', 'GdalController::info');
+$routes->post('gdal/reproject', 'GdalController::reproject');

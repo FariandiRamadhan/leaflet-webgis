@@ -79,11 +79,17 @@ docker compose --profile preprocess run --rm osrm-partition
 
 docker compose --profile preprocess run --rm osrm-customize
 
-## check wget
+## Check utility gdal
+docker compose --profile tools run --rm gdal gdalinfo --version
+
+docker compose --profile tools run --rm gdal \
+  gdalinfo /data/input/dem.tif
+
+## Check wget
 docker exec webgis-osrm sh -c 'command -v curl wget bash'
 
-## check health
+## Check health
 docker inspect --format '{{json .State.Health}}' webgis-osrm
 
-## install osmium jika diperlukan
+## Install osmium jika diperlukan
 sudo apt install osmium-tool
