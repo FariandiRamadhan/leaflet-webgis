@@ -93,3 +93,23 @@ docker inspect --format '{{json .State.Health}}' webgis-osrm
 
 ## Install osmium jika diperlukan
 sudo apt install osmium-tool
+
+## XYZ raster tile
+membuat raster tile dengan Web Mercator (EPSG:3857)
+
+```docker
+docker compose exec gdal-worker \
+  gdal2tiles \
+  --xyz \
+  -p mercator \
+  -z 0-14 \
+  -w none \
+  /data/output/cea-4326.tif \
+  /data/output/cea-tiles
+```
+
+Penjelasan:
+- --xyz: menggunakan penomoran tile XYZ yang sesuai dengan Leaflet.
+- -p mercator: menggunakan skema tile Web Mercator.
+- -z 0-14: membuat tile dari zoom 0 sampai 14.
+- -w none: tidak membuat halaman viewer tambahan.

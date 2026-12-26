@@ -13,6 +13,7 @@ services:
     volumes:
       - ./ci4:/var/www/html
       - ./gis-data:/var/www/html/writable/gis-data
+      - ./gis-data/output:/var/www/html/public/rasters:ro
 
     environment:
       OSRM_BASE_URL: http://osrm:5000

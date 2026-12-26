@@ -7,23 +7,23 @@
     <main>
         <div class="container-fluid px-4">
             <h1>Basemaps</h1>
-            <div class="button-group mb-4">
-                <button data-basemap="openstreet">OpenStreetMap</button>
-                <button data-basemap="esri">Esri World Imagery</button>
-                <button data-basemap="opentopo">OpenTopoMap</button>
-                <button data-basemap="cartodb">CartoDB</button>
-                <button data-basemap="stamen_terrain">Stamen terrain</button>
-                <button data-basemap="stamen_toner">Stamen toner</button>
-                <button data-basemap="stamen_watercolor">Stamen watercolor</button>
-                <button data-basemap="mapbox_dark">Mapbox dark</button>
-                <button data-basemap="mapbox_terrain">Mapbox terrain</button>
-                <button data-basemap="mapbox_street">Mapbox street</button>
+            <div class="row gap-4 mb-4">
+                <button class="btn btn-primary col-2" data-basemap="openstreet">OpenStreetMap</button>
+                <button class="btn btn-primary col-2" data-basemap="esri">Esri World Imagery</button>
+                <button class="btn btn-primary col-2" data-basemap="opentopo">OpenTopoMap</button>
+                <button class="btn btn-primary col-2" data-basemap="cartodb">CartoDB</button>
+                <button class="btn btn-primary col-2" data-basemap="stamen_terrain">Stamen terrain</button>
+                <button class="btn btn-primary col-2" data-basemap="stamen_toner">Stamen toner</button>
+                <button class="btn btn-primary col-2" data-basemap="stamen_watercolor">Stamen watercolor</button>
+                <button class="btn btn-primary col-2" data-basemap="mapbox_dark">Mapbox dark</button>
+                <button class="btn btn-primary col-2" data-basemap="mapbox_terrain">Mapbox terrain</button>
+                <button class="btn btn-primary col-2" data-basemap="mapbox_street">Mapbox street</button>
             </div>
             <div id="map" style="height: 400px"></div>
         </div>
     </main>
     <script type="module">
-        import {LeafletMap, TileLayer} from 'leaflet';
+        import {LeafletMap, TileLayer, LayersControl} from 'leaflet';
         // import L from 'leaflet';
         const basemaps = {
             openfreemap: "",
@@ -58,21 +58,21 @@
                 attribution: 'Map data: &copy; Stamen design'
             },
             mapbox_dark: {
-                url: 'https://api.mapbox.com/styles/v1/mapbox/dark-v10/tiles/{z}/{x}/{y}?access_token='. getenv(mapbox_access_token,""),
+                url: 'https://api.mapbox.com/styles/v1/mapbox/dark-v10/tiles/{z}/{x}/{y}?access_token=' + "<?= env("mapbox_access_token","") ?>",
                 attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' + 
                             '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
                             'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
                 id: 'mapbox/dark-v10'
             },
             mapbox_terrain: {
-                url: "https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/{z}/{x}/{y}?access_token=". getenv(mapbox_access_token,""),
+                url: "https://api.mapbox.com/styles/v1/mapbox/satellite-v9/tiles/{z}/{x}/{y}?access_token=" + "<?= env("mapbox_access_token","") ?>",
                 attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
                             '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
                             'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
                 id: "mapbox/satellite-v9"
             },
             mapbox_street: {
-                url: "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=". getenv(mapbox_access_token,""),
+                url: "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token="+ "<?= env("mapbox_access_token","") ?>",
                 attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, ' +
                             '<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, ' +
                             'Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
@@ -90,6 +90,9 @@
                 attribution: basemaps.openstreet.attribution 
             }
             ).addTo(map)
+    
+
+        // new LayersControl(basemaps,{},{collapsed: true}).addTo(map);
 
         function basemapHandler(name = "openstreet"){
             console.log("basemap", name)

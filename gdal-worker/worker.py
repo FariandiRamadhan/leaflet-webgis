@@ -1,6 +1,7 @@
 
 import json
 import os
+import re
 import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -125,6 +126,24 @@ class GDALHandler(BaseHTTPRequestHandler):
                     "-f", "GPKG",
                     str(output_file),
                     str(input_file)
+                ]
+
+            elif operation == "tiles":
+                output_file.mkdir(parents=True, exist_ok=True)
+
+                zoom = payload.get("zoom", "0-14")
+
+                if not isinstance(zoom, str) or not re.fullmatch(r"\d+-\d+", zoom):
+                    raise ValueError("Format zoom tidak valid")
+
+                command = [
+                    "gdal2tiles",
+                    "--xyz",
+                    "-p", "mercator",
+                    "-z", zoom,
+                    "-w", "none",
+                    str(input_file),
+                    str(output_file)
                 ]
 
             else:

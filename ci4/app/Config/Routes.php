@@ -18,5 +18,9 @@ $routes->group('geo', static function ($routes) {
     $routes->get('maps', 'GeoController::maps');
 
 });
-$routes->get('gdal/info', 'GdalController::info');
-$routes->post('gdal/reproject', 'GdalController::reproject');
+$routes->group('gdal', static function ($routes) {
+    $routes->get('info', 'GdalController::info');
+    $routes->post('reproject', 'GdalController::reproject');
+    $routes->get('xyz-tiles-generator', 'GdalController::xyzTilesGenerator');
+});
+

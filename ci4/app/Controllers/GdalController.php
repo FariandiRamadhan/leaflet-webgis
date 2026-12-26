@@ -27,6 +27,16 @@ class GdalController extends ResourceController
         ]);
     }
 
+    public function xyzTilesGenerator()
+    {
+        return $this->process([
+            'operation' => 'tiles',
+            'input' => 'cea-4326.tif',
+            'output' => 'cea-tiles',
+            'zoom' => '5-14',
+        ]);
+    }
+
     private function process(array $payload)
     {
         try {
